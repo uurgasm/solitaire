@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://rpuutwthmnaf"]
+
+[ext_resource type="Script" uid="uid://ch5tg73js7fs3" path="res://scripts/card.gd" id="1_d81rb"]
+[ext_resource type="Texture2D" uid="uid://ccd5t3s5gmv4o" path="res://art/card1.png" id="2_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://b1nrum7ttb6p4" path="res://art/gear.png" id="3_kg30u"]
+[ext_resource type="Texture2D" uid="uid://jbtp732qgvp" path="res://art/card_outline.png" id="3_ktuci"]
+
+[sub_resource type="Gradient" id="Gradient_kg30u"]
+colors = PackedColorArray(0, 0, 0.78039217, 0.54901963, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sy11y"]
+gradient = SubResource("Gradient_kg30u")
+fill_from = Vector2(0, 1)
+
+[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "visual_parts") groups=["card", "interactable"]]
+script = ExtResource("1_d81rb")
+artwork = NodePath("visible/artwork")
+color_spr = NodePath("visible/artwork/card_clipper/Sprite2D")
+card_backside_color = Color(0.2359536, 0.14308581, 0.48338193, 1)
+card_frontside_color = Color(0.63608867, 0.7113903, 0.9479894, 1)
+int_border_left = 64.0
+int_border_right = 64.0
+int_border_up = 96.0
+int_border_down = 96.0
+visual_parts = NodePath("visible")
+hover_color = Color(1, 1, 1, 0.54509807)
+idle_color = Color(0, 0, 0, 0)
+
+[node name="visible" type="Node2D" parent="." unique_id=620071285]
+
+[node name="artwork" type="Node2D" parent="visible" unique_id=8089944]
+
+[node name="card_clipper" type="Sprite2D" parent="visible/artwork" unique_id=1756476158]
+unique_name_in_owner = true
+clip_children = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_6u4wf")
+
+[node name="Sprite2D" type="Sprite2D" parent="visible/artwork/card_clipper" unique_id=1311494304]
+scale = Vector2(0.646926, 0.669465)
+texture = ExtResource("3_kg30u")
+
+[node name="ColorRect" type="TextureRect" parent="visible/artwork/card_clipper" unique_id=1118283969]
+visible = false
+offset_left = -256.0
+offset_top = -356.0
+offset_right = 256.0
+offset_bottom = 356.0
+texture = SubResource("GradientTexture2D_sy11y")
+
+[node name="border" type="Sprite2D" parent="visible/artwork" unique_id=1246112549]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ktuci")
+
+[node name="Label" type="Label" parent="visible/artwork" unique_id=25657255]
+unique_name_in_owner = true
+visible = false
+offset_left = -62.0
+offset_top = -134.0
+offset_right = -22.0
+offset_bottom = -89.0
+theme_override_font_sizes/font_size = 32
+
+[connection signal="interactable_clicked" from="." to="." method="_on_interactable_clicked"]
+[connection signal="interactable_hovered" from="." to="." method="_on_interactable_hovered"]
+[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

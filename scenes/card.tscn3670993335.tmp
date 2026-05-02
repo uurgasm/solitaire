@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://rpuutwthmnaf"]
+
+[ext_resource type="Script" uid="uid://ch5tg73js7fs3" path="res://scripts/card.gd" id="1_d81rb"]
+[ext_resource type="Texture2D" uid="uid://ccd5t3s5gmv4o" path="res://art/card1.png" id="2_6u4wf"]
+[ext_resource type="Texture2D" uid="uid://jbtp732qgvp" path="res://art/card_outline.png" id="3_ktuci"]
+
+[node name="card" type="Node2D" node_paths=PackedStringArray("visible_parts", "artwork") groups=["card", "interactable"]]
+script = ExtResource("1_d81rb")
+visible_parts = NodePath("visible")
+artwork = NodePath("visible/artwork")
+card_backside_color = null
+card_frontside_color = null
+is_frontside_visible = null
+int_border_left = 64.0
+int_border_right = 64.0
+int_border_up = 96.0
+int_border_down = 96.0
+draw_debug_border = null
+
+[node name="visible" type="Node2D" parent="."]
+
+[node name="artwork" type="Node2D" parent="visible"]
+
+[node name="Sprite2D" type="Sprite2D" parent="visible/artwork"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_6u4wf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="visible/artwork"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_ktuci")
+
+[connection signal="interactable_clicked" from="." to="." method="_on_interactable_clicked"]
+[connection signal="interactable_hovered" from="." to="." method="_on_interactable_hovered"]

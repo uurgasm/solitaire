@@ -1,0 +1,63 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4rl16wjaoxd1"]
+
+[ext_resource type="FontFile" uid="uid://c55bfwsno1wkv" path="res://art/BoldPixels1.4.ttf" id="1_2vso6"]
+[ext_resource type="Script" uid="uid://cuh66fxr0ubfu" path="res://scripts/card_container.gd" id="2_1jpeb"]
+
+[node name="spellbook_panel" type="Panel"]
+custom_minimum_size = Vector2(1160, 832)
+offset_left = 384.0
+offset_top = 128.0
+offset_right = 1544.0
+offset_bottom = 960.0
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TabContainer" type="TabContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(1096, 768)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("1_2vso6")
+theme_override_font_sizes/font_size = 64
+tab_alignment = 1
+current_tab = 0
+
+[node name="spells" type="Control" parent="CenterContainer/TabContainer"]
+layout_mode = 2
+mouse_filter = 2
+metadata/_tab_index = 0
+
+[node name="CardContainer" type="Node2D" parent="CenterContainer/TabContainer/spells"]
+position = Vector2(538, 356)
+script = ExtResource("2_1jpeb")
+int_border_left = 400.0
+int_border_right = 400.0
+int_border_up = 300.0
+int_border_down = 300.0
+draw_debug_border = true
+metadata/_custom_type_script = "uid://cuh66fxr0ubfu"
+
+[node name="manas" type="Control" parent="CenterContainer/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+metadata/_tab_index = 1
+
+[node name="howto" type="Control" parent="CenterContainer/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+metadata/_tab_index = 2
+
+[node name="settings" type="Control" parent="CenterContainer/TabContainer"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+metadata/_tab_index = 3

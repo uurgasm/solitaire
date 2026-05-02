@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://dq05ua6q83p1u"]
+
+[ext_resource type="PackedScene" uid="uid://cum5p14jjv0qb" path="res://scenes/card_container.tscn" id="1_w5aja"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_onqr8"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[node name="game_scene" type="Control" unique_id=1522344056]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1051405355]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 8.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_onqr8")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1108700276]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=627061297]
+transparent_bg = true
+handle_input_locally = false
+physics_object_picking = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="visual_parts_parent" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2018099370]
+unique_name_in_owner = true
+
+[node name="card_container" parent="SubViewportContainer/SubViewport" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(192, 256)
+allow_only_top_card_to_add_or_remove = true
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Deck"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container2" parent="SubViewportContainer/SubViewport" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(448, 256)
+allow_only_top_card_to_add_or_remove = true
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Pile"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container3" parent="SubViewportContainer/SubViewport" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(960, 256)
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Hearts"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container4" parent="SubViewportContainer/SubViewport" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1216, 256)
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container5" parent="SubViewportContainer/SubViewport" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1472, 256)
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container6" parent="SubViewportContainer/SubViewport" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1728, 256)
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 96.0
+int_border_right = 96.0
+
+[node name="card_container7" parent="SubViewportContainer/SubViewport" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(192, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Hearts"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container8" parent="SubViewportContainer/SubViewport" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(448, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container9" parent="SubViewportContainer/SubViewport" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(704, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container10" parent="SubViewportContainer/SubViewport" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(960, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container11" parent="SubViewportContainer/SubViewport" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1216, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container12" parent="SubViewportContainer/SubViewport" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1472, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="card_container13" parent="SubViewportContainer/SubViewport" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1728, 704)
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 96.0
+int_border_right = 96.0
+int_border_up = 256.0
+int_border_down = 256.0

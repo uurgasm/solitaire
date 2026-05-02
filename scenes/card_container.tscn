@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cum5p14jjv0qb"]
+
+[ext_resource type="Script" uid="uid://cuh66fxr0ubfu" path="res://scripts/card_container.gd" id="1_hqkxu"]
+
+[node name="card_container" type="Node2D" unique_id=2036513247 node_paths=PackedStringArray("visual_parts") groups=["card_container", "interactable"]]
+script = ExtResource("1_hqkxu")
+int_border_left = 900.0
+int_border_right = 900.0
+int_border_up = 128.0
+int_border_down = 128.0
+visual_parts = NodePath(".")
+hover_color = Color(1, 1, 1, 0.21568628)
+idle_color = Color(0, 0, 0, 0.2901961)
+draw_debug_border = true
+
+[node name="card_layer" type="Node2D" parent="." unique_id=611290346]
+unique_name_in_owner = true
