@@ -132,15 +132,17 @@ func _process(delta):
 	super._process(delta)
 	
 	if Input.is_action_just_pressed("create_card"):
-		draw_card(1)
+		if is_visible_in_tree():
+			draw_card(1)
 		
 	if Input.is_action_just_pressed("remove_card"):
-		var _childs = get_cards()
-		if _childs.is_empty() == false:
-			var card_to_remove = _childs.back()
-			card_layer.remove_child(card_to_remove)
-			card_to_remove.remove_card()
-			reorder_child()
+		if is_visible_in_tree():
+			var _childs = get_cards()
+			if _childs.is_empty() == false:
+				var card_to_remove = _childs.back()
+				card_layer.remove_child(card_to_remove)
+				card_to_remove.remove_card()
+				reorder_child()
 	
 func get_cards() -> Array:
 	var _childs = card_layer.get_children()
@@ -237,7 +239,8 @@ func reorder_child():
 				_child.visual_parts.rotation_degrees = 0
 				
 			else:
-				_child.default_position.y = (i * (2.0 + normal_size_y)) + global_position.y - (((normal_size_y + 2.0) / 2.0) *  (int(align_from_center))) - (reg_size.y / 4.0)
+				_child.default_position.y = (i * (2.0 + normal_size_y)) + global_position.y - (((normal_size_y + 2.0) / 2.0) * (child_count - 1) * (int(align_from_center))) - (reg_size.y / 4.0)
+				_child.default_position.y -= max(0.0, (192.0 - normal_size_y) / 2.0)
 				_child.visual_parts.rotation_degrees = 0
 				
 				if last_in_row:
@@ -252,7 +255,7 @@ func reorder_child():
 				distance_to_mid = ((float( (i % cards_per_row)))  - ((float(cards_per_row -1)/2.0) * (int(align_from_center))))
 			
 
-			_child.visual_parts.rotation_degrees =  distance_to_mid * angle_per_card
+			_child.visual_parts.rotation_degrees =  distance_to_mid * angle_per_card * int(align_from_center)
 
 			
 			
@@ -261,13 +264,15 @@ func reorder_child():
 			if row_count == 1:
 				child_sqr = cards_per_row * cards_per_row
 			
-			var y_offset = (child_sqr / 10.0) - (abs(distance_to_mid) * abs(distance_to_mid)) 
+			var y_offset = ((child_sqr / 10.0) - (abs(distance_to_mid) * abs(distance_to_mid)))
 			
 			if row_count == 1:
 				_child.default_position.x = ( (i)  * ( (8.0 + normal_size_x))) + global_position.x - (((normal_size_x + 8.0) / 2.0) * ( child_count - 1) * (int(align_from_center)) )
-				_child.default_position.y = global_position.y - (y_offset/10.0)
+				_child.default_position.x -= max(0.0, (128.0 - normal_size_x) / 2.0)
+				_child.default_position.y = global_position.y - ( (y_offset/10.0) * int(align_from_center))
 			else:
 				_child.default_position.x = ( (i % cards_per_row)  * ( (8.0 + normal_size_x))) + global_position.x - ( ((normal_size_x + 8.0) / 2.0) * ( cards_per_row - 1) * (int(align_from_center)) )
+				_child.default_position.x -= max(0.0, (128.0 - normal_size_x) / 2.0)
 				@warning_ignore("integer_division")
 				_child.default_position.y = reg_rect.position.y + (96.0) + (200.0 * floori(i / cards_per_row))
 				
