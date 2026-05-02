@@ -49,12 +49,6 @@ func _ready() -> void:
 	time = randone()
 	set_card_color(card_backside_color)
 	
-	element = randi_range(0,ELEMENTS.size() -1)
-	
-	var colors = [Color.RED,Color.AQUA,Color.GREEN,Color.SADDLE_BROWN,Color.YELLOW,Color.REBECCA_PURPLE,Color.WEB_GRAY]
-	
-	card_frontside_color = colors[element] 
-	
 func set_card_color(_col : Color):
 	card_clipper.modulate = _col
 	

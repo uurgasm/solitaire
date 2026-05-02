@@ -58,8 +58,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Deck"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container2" parent="SubViewportContainer/SubViewport/solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(448, 256)
@@ -70,8 +70,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Pile"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container3" parent="SubViewportContainer/SubViewport/solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(960, 256)
@@ -81,8 +81,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Hearts"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container4" parent="SubViewportContainer/SubViewport/solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1216, 256)
@@ -92,8 +92,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Spades"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container5" parent="SubViewportContainer/SubViewport/solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1472, 256)
@@ -103,8 +103,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Diamonds"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container6" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1728, 256)
@@ -114,8 +114,8 @@ is_stack = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Clubs"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 
 [node name="card_container7" parent="SubViewportContainer/SubViewport/solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(192, 704)
@@ -125,8 +125,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Hearts"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -138,8 +138,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Spades"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -151,8 +151,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Diamonds"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -164,8 +164,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Clubs"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -177,8 +177,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Spades"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -190,8 +190,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Diamonds"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
@@ -203,8 +203,8 @@ is_vertical = true
 cards_per_row = 52
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Clubs"
-int_border_left = 96.0
-int_border_right = 96.0
+int_border_left = 128.0
+int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
