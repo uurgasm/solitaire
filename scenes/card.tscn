@@ -1,14 +1,60 @@
 [gd_scene format=3 uid="uid://rpuutwthmnaf"]
 
 [ext_resource type="Script" uid="uid://ch5tg73js7fs3" path="res://scripts/card.gd" id="1_d81rb"]
-[ext_resource type="Texture2D" uid="uid://ccd5t3s5gmv4o" path="res://art/card1.png" id="2_6u4wf"]
-[ext_resource type="Texture2D" uid="uid://b1nrum7ttb6p4" path="res://art/gear.png" id="3_kg30u"]
+[ext_resource type="Texture2D" uid="uid://dfrcwcw15u3vc" path="res://art/individuals/card back/card_back.png" id="2_5i27o"]
+[ext_resource type="Texture2D" uid="uid://bprr7oblbs87a" path="res://art/individuals/club/1_club.png" id="3_5i27o"]
 [ext_resource type="Texture2D" uid="uid://jbtp732qgvp" path="res://art/card_outline.png" id="3_ktuci"]
-[ext_resource type="FontFile" uid="uid://c55bfwsno1wkv" path="res://art/BoldPixels1.4.ttf" id="4_sy11y"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_6ligt"]
-font = ExtResource("4_sy11y")
-font_size = 256
+[ext_resource type="Texture2D" uid="uid://b6lk30f4mkwg8" path="res://art/individuals/club/2_club.png" id="4_j7avg"]
+[ext_resource type="Texture2D" uid="uid://dy0l0ds2hkd1q" path="res://art/individuals/club/3_club.png" id="5_17cq0"]
+[ext_resource type="Texture2D" uid="uid://qr2wgdhoj3n8" path="res://art/individuals/club/4_club.png" id="6_fg4qf"]
+[ext_resource type="Texture2D" uid="uid://tm34so0465i0" path="res://art/individuals/club/5_club.png" id="7_01co5"]
+[ext_resource type="Texture2D" uid="uid://ywajv8rdyu7b" path="res://art/individuals/club/6_club.png" id="8_p7a8s"]
+[ext_resource type="Texture2D" uid="uid://c8vlbwyfng21a" path="res://art/individuals/club/7_club.png" id="9_pskt6"]
+[ext_resource type="Texture2D" uid="uid://cxnnqvl01utfr" path="res://art/individuals/club/8_club.png" id="10_0m3vr"]
+[ext_resource type="Texture2D" uid="uid://tbnlgy6j2cvc" path="res://art/individuals/club/9_club.png" id="11_2subc"]
+[ext_resource type="Texture2D" uid="uid://ctm2mg0qwit40" path="res://art/individuals/club/10_club.png" id="12_lwijf"]
+[ext_resource type="Texture2D" uid="uid://c0svh3biddvng" path="res://art/individuals/club/11_club.png" id="13_rwek5"]
+[ext_resource type="Texture2D" uid="uid://c4ef7lkthw7es" path="res://art/individuals/club/12_club.png" id="14_6wn2k"]
+[ext_resource type="Texture2D" uid="uid://pxr2brrpwmw0" path="res://art/individuals/club/13_club.png" id="15_i2frs"]
+[ext_resource type="Texture2D" uid="uid://b1q1mwdkfk766" path="res://art/individuals/diamond/1_diamond.png" id="16_trsef"]
+[ext_resource type="Texture2D" uid="uid://ckrnoh1hjxiwi" path="res://art/individuals/diamond/2_diamond.png" id="17_c0t88"]
+[ext_resource type="Texture2D" uid="uid://clqt3coftk6wo" path="res://art/individuals/diamond/3_diamond.png" id="18_68qf2"]
+[ext_resource type="Texture2D" uid="uid://cma2dyo1y5moo" path="res://art/individuals/diamond/4_diamond.png" id="19_vr7hw"]
+[ext_resource type="Texture2D" uid="uid://ci2cqx8nxfqc7" path="res://art/individuals/diamond/5_diamond.png" id="20_g2m1q"]
+[ext_resource type="Texture2D" uid="uid://cqvltm1p0xwme" path="res://art/individuals/diamond/6_diamond.png" id="21_mmur5"]
+[ext_resource type="Texture2D" uid="uid://dlp6r26ffu3vr" path="res://art/individuals/diamond/7_diamond.png" id="22_bhtvj"]
+[ext_resource type="Texture2D" uid="uid://c4fo3xdsos1x1" path="res://art/individuals/diamond/8_diamond.png" id="23_wvm0t"]
+[ext_resource type="Texture2D" uid="uid://cdjucw2turvgr" path="res://art/individuals/diamond/9_diamond.png" id="24_xo7w4"]
+[ext_resource type="Texture2D" uid="uid://boolxok52i8hq" path="res://art/individuals/diamond/10_diamond.png" id="25_thsru"]
+[ext_resource type="Texture2D" uid="uid://tsokcfjd8y27" path="res://art/individuals/diamond/11_diamond.png" id="26_ueht3"]
+[ext_resource type="Texture2D" uid="uid://da6y6jnufy2to" path="res://art/individuals/diamond/12_diamond.png" id="27_kbodt"]
+[ext_resource type="Texture2D" uid="uid://djqe5yn1tewua" path="res://art/individuals/diamond/13_diamond.png" id="28_jr0uu"]
+[ext_resource type="Texture2D" uid="uid://dkpw0s4vjoooq" path="res://art/individuals/heart/1_heart.png" id="29_kxtfq"]
+[ext_resource type="Texture2D" uid="uid://colc4rlrgajg6" path="res://art/individuals/heart/2_heart.png" id="30_1j5g5"]
+[ext_resource type="Texture2D" uid="uid://cv4vrvfniaeew" path="res://art/individuals/heart/3_heart.png" id="31_duhyr"]
+[ext_resource type="Texture2D" uid="uid://clahsqp7focy5" path="res://art/individuals/heart/4_heart.png" id="32_44pa8"]
+[ext_resource type="Texture2D" uid="uid://q7pa1h1f81xa" path="res://art/individuals/heart/5_heart.png" id="33_o8ndj"]
+[ext_resource type="Texture2D" uid="uid://cl5hqnvh8stac" path="res://art/individuals/heart/6_heart.png" id="34_a58bh"]
+[ext_resource type="Texture2D" uid="uid://do3r83snoc44m" path="res://art/individuals/heart/7_heart.png" id="35_f7ph3"]
+[ext_resource type="Texture2D" uid="uid://byutk1fy2d4bt" path="res://art/individuals/heart/8_heart.png" id="36_5i7va"]
+[ext_resource type="Texture2D" uid="uid://b3g4yis5vy16f" path="res://art/individuals/heart/9_heart.png" id="37_56ok4"]
+[ext_resource type="Texture2D" uid="uid://dpdro4t2cfjcr" path="res://art/individuals/heart/10_heart.png" id="38_cuuxc"]
+[ext_resource type="Texture2D" uid="uid://b4vsyl6gbp01k" path="res://art/individuals/heart/11_heart.png" id="39_djo74"]
+[ext_resource type="Texture2D" uid="uid://ccgicmmy3f0v7" path="res://art/individuals/heart/12_heart.png" id="40_onnn6"]
+[ext_resource type="Texture2D" uid="uid://c1eu6b56ut8no" path="res://art/individuals/heart/13_heart.png" id="41_vcoaw"]
+[ext_resource type="Texture2D" uid="uid://d0d3tr8oo8fwe" path="res://art/individuals/spade/1_spade.png" id="42_kenx6"]
+[ext_resource type="Texture2D" uid="uid://bokkwdj5ejeiq" path="res://art/individuals/spade/2_spade.png" id="43_0nktw"]
+[ext_resource type="Texture2D" uid="uid://crg4uvd2u8d7q" path="res://art/individuals/spade/3_spade.png" id="44_pjcdb"]
+[ext_resource type="Texture2D" uid="uid://coikhp2utbye0" path="res://art/individuals/spade/4_spade.png" id="45_73tgj"]
+[ext_resource type="Texture2D" uid="uid://btj314bvmuvx2" path="res://art/individuals/spade/5_spade.png" id="46_dd3lr"]
+[ext_resource type="Texture2D" uid="uid://b03s0n4dp8oes" path="res://art/individuals/spade/6_spade.png" id="47_dcg3c"]
+[ext_resource type="Texture2D" uid="uid://wlf0y5aqb2s7" path="res://art/individuals/spade/7_spade.png" id="48_68rq0"]
+[ext_resource type="Texture2D" uid="uid://dmpij6mdcnrb" path="res://art/individuals/spade/8_spade.png" id="49_yethi"]
+[ext_resource type="Texture2D" uid="uid://40ro747cb4v7" path="res://art/individuals/spade/9_spade.png" id="50_xrgw8"]
+[ext_resource type="Texture2D" uid="uid://b1h372i7d0ifa" path="res://art/individuals/spade/10_spade.png" id="51_dv2xp"]
+[ext_resource type="Texture2D" uid="uid://dxc8j1iperj5" path="res://art/individuals/spade/11_spade.png" id="52_etv8t"]
+[ext_resource type="Texture2D" uid="uid://7i6w637sh7gv" path="res://art/individuals/spade/12_spade.png" id="53_o4b85"]
+[ext_resource type="Texture2D" uid="uid://c685hu78oau7h" path="res://art/individuals/spade/13_spade.png" id="54_7ge65"]
 
 [sub_resource type="Gradient" id="Gradient_kg30u"]
 colors = PackedColorArray(0, 0, 0, 0.54901963, 1, 1, 1, 0)
@@ -17,12 +63,191 @@ colors = PackedColorArray(0, 0, 0, 0.54901963, 1, 1, 1, 0)
 gradient = SubResource("Gradient_kg30u")
 fill_from = Vector2(0, 1)
 
-[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "visual_parts") groups=["card", "interactable"]]
+[sub_resource type="SpriteFrames" id="SpriteFrames_d8t47"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_5i27o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j7avg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_17cq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_fg4qf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_01co5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_p7a8s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_pskt6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0m3vr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_2subc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_lwijf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rwek5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6wn2k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_i2frs")
+}],
+"loop": 1,
+"name": &"clubs",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_trsef")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_c0t88")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_68qf2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_vr7hw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_g2m1q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_mmur5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bhtvj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_wvm0t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_xo7w4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_thsru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_ueht3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_kbodt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_jr0uu")
+}],
+"loop": 1,
+"name": &"diamonds",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_kxtfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_1j5g5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_duhyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_44pa8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_o8ndj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_a58bh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_f7ph3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_5i7va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_56ok4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_cuuxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_djo74")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_onnn6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_vcoaw")
+}],
+"loop": 1,
+"name": &"hearts",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("42_kenx6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_0nktw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_pjcdb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_73tgj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_dd3lr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_dcg3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_68rq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_yethi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_xrgw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_dv2xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_etv8t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_o4b85")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_7ge65")
+}],
+"loop": 1,
+"name": &"spades",
+"speed": 5.0
+}]
+
+[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "frontside_node", "visual_parts") groups=["card", "interactable"]]
 script = ExtResource("1_d81rb")
 artwork = NodePath("visible/artwork")
-color_spr = NodePath("visible/artwork/card_clipper/Sprite2D")
-card_backside_color = Color(0.2359536, 0.14308581, 0.48338193, 1)
-card_frontside_color = Color(0.63608867, 0.7113903, 0.9479894, 1)
+color_spr = NodePath("")
+frontside_node = NodePath("visible/artwork/card_clipper/card_suit_number")
+card_backside_color = Color(1, 1, 1, 1)
 int_border_left = 64.0
 int_border_right = 64.0
 int_border_up = 96.0
@@ -38,44 +263,25 @@ idle_color = Color(0, 0, 0, 0)
 [node name="card_clipper" type="Sprite2D" parent="visible/artwork" unique_id=1756476158]
 unique_name_in_owner = true
 clip_children = 2
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_6u4wf")
-
-[node name="Sprite2D" type="Sprite2D" parent="visible/artwork/card_clipper" unique_id=1311494304]
-self_modulate = Color(0.5750761, 0.09644882, 0.99999994, 1)
-z_index = 1
-position = Vector2(148, -244)
-scale = Vector2(0.39328718, 0.40698937)
-texture = ExtResource("3_kg30u")
-
-[node name="Label" type="Label" parent="visible/artwork/card_clipper/Sprite2D" unique_id=25657255]
-unique_name_in_owner = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -256.0
-offset_top = -256.0
-offset_right = -256.0
-offset_bottom = -256.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 32
-text = "Q"
-label_settings = SubResource("LabelSettings_6ligt")
-horizontal_alignment = 1
-vertical_alignment = 1
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_5i27o")
 
 [node name="ColorRect" type="TextureRect" parent="visible/artwork/card_clipper" unique_id=1118283969]
+visible = false
 offset_left = -256.0
 offset_top = -356.0
 offset_right = 256.0
 offset_bottom = 356.0
 texture = SubResource("GradientTexture2D_sy11y")
 
+[node name="card_suit_number" type="AnimatedSprite2D" parent="visible/artwork/card_clipper" unique_id=887041101]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_d8t47")
+animation = &"spades"
+
 [node name="border" type="Sprite2D" parent="visible/artwork" unique_id=1246112549]
+visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_ktuci")
 
-[connection signal="interactable_clicked" from="." to="." method="_on_interactable_clicked"]
-[connection signal="interactable_hovered" from="." to="." method="_on_interactable_hovered"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

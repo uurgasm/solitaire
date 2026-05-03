@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cum5p14jjv0qb"]
 
 [ext_resource type="Script" uid="uid://cuh66fxr0ubfu" path="res://scripts/card_container.gd" id="1_hqkxu"]
+[ext_resource type="PackedScene" uid="uid://nahqb4q5red" path="res://scenes/solitaire_card.tscn" id="2_hqkxu"]
 
 [node name="card_container" type="Node2D" unique_id=2036513247 node_paths=PackedStringArray("visual_parts") groups=["card_container", "interactable"]]
 script = ExtResource("1_hqkxu")
+CARD_SCENE = ExtResource("2_hqkxu")
 int_border_left = 900.0
 int_border_right = 900.0
 int_border_up = 128.0

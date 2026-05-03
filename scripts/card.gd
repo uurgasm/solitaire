@@ -11,7 +11,7 @@ var my_card_container : CardContainer = null
 @export var artwork : Node2D
 @export var default_deck_position = Vector2(1920,1080)
 @export var color_spr : Sprite2D
-@onready var label = %Label
+@export var frontside_node : Node2D
 
 var region_is_small : bool = false
 var visual_parts_old_pos : Vector2 = Vector2.ZERO
@@ -31,8 +31,6 @@ var artwork_detail_rot3 : float = 0.0
 @export var card_frontside_color : Color = Color.WHITE
 @export var is_frontside_visible : bool = false
 
-enum ELEMENTS {FIRE,WATER,AIR,EARTH,LIGHT,DARK,NONE}
-@export var element : ELEMENTS  = 0
 
 static var holded_card : Card = null
 
@@ -41,8 +39,9 @@ static var holded_card : Card = null
 
 func _ready() -> void:
 	
+	interactable_clicked.connect(_on_interactable_clicked)
+	interactable_hovered.connect(_on_interactable_hovered)
 	default_position = default_deck_position
-	
 	visual_parts.scale.y = 0.1
 	check_debug_view()
 	call_deferred("swap_visual_parts")
@@ -59,8 +58,10 @@ func flip_card():
 		
 		if is_frontside_visible:
 			is_frontside_visible = false
+			frontside_node.visible = is_frontside_visible
 			return
 		is_frontside_visible = true
+		frontside_node.visible = is_frontside_visible
 		return
 			
 	

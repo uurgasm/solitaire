@@ -49,7 +49,7 @@ unique_name_in_owner = true
 
 [node name="solitaire" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2038144388]
 
-[node name="card_container" parent="SubViewportContainer/SubViewport/solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="deck" parent="SubViewportContainer/SubViewport/solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(192, 256)
 allow_only_top_card_to_add_or_remove = true
 size_to_fit_into = 128.0
@@ -61,7 +61,7 @@ container_name = "Deck"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container2" parent="SubViewportContainer/SubViewport/solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="pile" parent="SubViewportContainer/SubViewport/solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(448, 256)
 allow_only_top_card_to_add_or_remove = true
 size_to_fit_into = 128.0
@@ -73,7 +73,7 @@ container_name = "Pile"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container3" parent="SubViewportContainer/SubViewport/solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="hearts" parent="SubViewportContainer/SubViewport/solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(960, 256)
 size_to_fit_into = 128.0
 is_vertical = true
@@ -84,7 +84,7 @@ container_name = "Hearts"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container4" parent="SubViewportContainer/SubViewport/solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="spades" parent="SubViewportContainer/SubViewport/solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1216, 256)
 size_to_fit_into = 128.0
 is_vertical = true
@@ -95,7 +95,7 @@ container_name = "Spades"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container5" parent="SubViewportContainer/SubViewport/solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="diamonds" parent="SubViewportContainer/SubViewport/solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1472, 256)
 size_to_fit_into = 128.0
 is_vertical = true
@@ -106,7 +106,7 @@ container_name = "Diamonds"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container6" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="clubs" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1728, 256)
 size_to_fit_into = 128.0
 is_vertical = true
@@ -117,12 +117,13 @@ container_name = "Clubs"
 int_border_left = 128.0
 int_border_right = 128.0
 
-[node name="card_container7" parent="SubViewportContainer/SubViewport/solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container1" parent="SubViewportContainer/SubViewport/solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(192, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Hearts"
 int_border_left = 128.0
@@ -130,12 +131,13 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container8" parent="SubViewportContainer/SubViewport/solitaire" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container2" parent="SubViewportContainer/SubViewport/solitaire" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(448, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Spades"
 int_border_left = 128.0
@@ -143,12 +145,13 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container9" parent="SubViewportContainer/SubViewport/solitaire" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container3" parent="SubViewportContainer/SubViewport/solitaire" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(704, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Diamonds"
 int_border_left = 128.0
@@ -156,12 +159,13 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container10" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container4" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(960, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Clubs"
 int_border_left = 128.0
@@ -169,12 +173,13 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container11" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container5" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1216, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Spades"
 int_border_left = 128.0
@@ -182,12 +187,13 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container12" parent="SubViewportContainer/SubViewport/solitaire" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container6" parent="SubViewportContainer/SubViewport/solitaire" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1472, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Diamonds"
 int_border_left = 128.0
@@ -195,23 +201,16 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="card_container13" parent="SubViewportContainer/SubViewport/solitaire" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+[node name="container7" parent="SubViewportContainer/SubViewport/solitaire" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(1728, 704)
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
 cards_per_row = 52
+show_label = false
 visual_parts_parent = NodePath("../../visual_parts_parent")
 container_name = "Clubs"
 int_border_left = 128.0
 int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
-
-[node name="card_container" parent="SubViewportContainer/SubViewport" unique_id=1287199771 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-visible = false
-position = Vector2(192, 576)
-align_from_center = false
-size_to_fit_into = 450.0
-visual_parts_parent = NodePath("../visual_parts_parent")
-int_border_left = 128.0

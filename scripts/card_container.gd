@@ -17,6 +17,8 @@ class_name CardContainer
 @export var cards_per_row : int = 4
 var max_cards : int = 1
 
+@export var show_label : bool = true 
+
 @export var visual_parts_parent : Node2D
 
 @export var leftmost_card : Card
@@ -26,7 +28,7 @@ var max_cards : int = 1
 
 const FONT = preload("res://art/BoldPixels1.4.ttf")
 
-const CARD = preload("res://scenes/card.tscn")
+@export var CARD_SCENE : PackedScene
 
 func _ready():
 	max_cards = cards_per_row * row_count
@@ -112,7 +114,7 @@ func insert_card_by_position(card: Card):
 	
 func draw_card(_amount : int):
 	for i in _amount:
-		var new_card = CARD.instantiate()
+		var new_card = CARD_SCENE.instantiate()
 		card_layer.add_child(new_card)
 		reorder_child()
 		#await get_tree().create_timer(0.2).timeout
@@ -121,8 +123,8 @@ func _draw() -> void:
 	super._draw()
 	var d_reg = get_drawable_region_rect()
 	#draw_rect(d_reg,Color.WHITE,false,4.0,true)
-	
-	draw_string(FONT,d_reg.position + Vector2(0,-16), container_name + " " + str(get_card_count()) + "/" + str(max_cards) ,HORIZONTAL_ALIGNMENT_CENTER,-1,32,Color.WHITE)
+	if show_label:
+		draw_string(FONT,d_reg.position + Vector2(0,-16), container_name + " " + str(get_card_count()) + "/" + str(max_cards) ,HORIZONTAL_ALIGNMENT_CENTER,-1,32,Color.WHITE)
 
 	
 func _on_child_order_changed():
