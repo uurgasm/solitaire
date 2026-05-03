@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://dq05ua6q83p1u"]
 
 [ext_resource type="PackedScene" uid="uid://cum5p14jjv0qb" path="res://scenes/card_container.tscn" id="1_w5aja"]
+[ext_resource type="Script" uid="uid://bk588xr51byms" path="res://scripts/game_scene.gd" id="2_l2hrh"]
+[ext_resource type="FontFile" uid="uid://c55bfwsno1wkv" path="res://art/BoldPixels1.4.ttf" id="2_ycayy"]
+[ext_resource type="Texture2D" uid="uid://cgkx6mu28y0mo" path="res://art/bg2.png" id="4_bw6k5"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_onqr8"]
 viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycayy"]
+font = ExtResource("2_ycayy")
+font_size = 102
 
 [node name="game_scene" type="Control" unique_id=1522344056]
 layout_mode = 3
@@ -13,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("2_l2hrh")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1051405355]
 self_modulate = Color(0, 0, 0, 1)
@@ -27,6 +35,19 @@ offset_bottom = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("ViewportTexture_onqr8")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1643930726]
+repeat_size = Vector2(1920, 1080)
+autoscroll = Vector2(30, 8)
+
+[node name="TextureRect2" type="Sprite2D" parent="Parallax2D" unique_id=1485820449]
+self_modulate = Color(0.24477637, 0.2447764, 0.24477637, 1)
+z_index = -1
+texture_repeat = 2
+position = Vector2(960, 540)
+texture = ExtResource("4_bw6k5")
+region_enabled = true
+region_rect = Rect2(0, 0, 1920, 1080)
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1108700276]
 layout_mode = 1
@@ -49,9 +70,28 @@ unique_name_in_owner = true
 
 [node name="solitaire" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2038144388]
 
+[node name="button_restart" type="Button" parent="SubViewportContainer/SubViewport/solitaire" unique_id=428626029]
+unique_name_in_owner = true
+offset_left = 640.0
+offset_top = 192.0
+offset_right = 777.0
+offset_bottom = 256.0
+theme_override_fonts/font = ExtResource("2_ycayy")
+theme_override_font_sizes/font_size = 42
+text = "restart"
+
+[node name="label_title" type="Label" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1416306509]
+offset_left = 64.0
+offset_top = 33.0
+offset_right = 1014.0
+offset_bottom = 124.0
+text = "CLASSIC SOLITAIRE"
+label_settings = SubResource("LabelSettings_ycayy")
+
 [node name="deck" parent="SubViewportContainer/SubViewport/solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(192, 256)
+position = Vector2(192, 320)
 allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -62,8 +102,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="pile" parent="SubViewportContainer/SubViewport/solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(448, 256)
+position = Vector2(448, 320)
 allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -74,7 +115,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="hearts" parent="SubViewportContainer/SubViewport/solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(960, 256)
+position = Vector2(960, 320)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -85,7 +128,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="spades" parent="SubViewportContainer/SubViewport/solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1216, 256)
+position = Vector2(1216, 320)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -96,7 +141,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="diamonds" parent="SubViewportContainer/SubViewport/solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1472, 256)
+position = Vector2(1472, 320)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -107,7 +154,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="clubs" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1728, 256)
+position = Vector2(1728, 320)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
 size_to_fit_into = 128.0
 is_vertical = true
 is_stack = true
@@ -118,7 +167,9 @@ int_border_left = 128.0
 int_border_right = 128.0
 
 [node name="container1" parent="SubViewportContainer/SubViewport/solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(192, 704)
+unique_name_in_owner = true
+position = Vector2(192, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -132,7 +183,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container2" parent="SubViewportContainer/SubViewport/solitaire" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(448, 704)
+unique_name_in_owner = true
+position = Vector2(448, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -146,7 +199,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container3" parent="SubViewportContainer/SubViewport/solitaire" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(704, 704)
+unique_name_in_owner = true
+position = Vector2(704, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -160,7 +215,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container4" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(960, 704)
+unique_name_in_owner = true
+position = Vector2(960, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -174,7 +231,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container5" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1216, 704)
+unique_name_in_owner = true
+position = Vector2(1216, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -188,7 +247,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container6" parent="SubViewportContainer/SubViewport/solitaire" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1472, 704)
+unique_name_in_owner = true
+position = Vector2(1472, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -202,7 +263,9 @@ int_border_up = 256.0
 int_border_down = 256.0
 
 [node name="container7" parent="SubViewportContainer/SubViewport/solitaire" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1728, 704)
+unique_name_in_owner = true
+position = Vector2(1728, 768)
+allow_reordering = false
 align_from_center = false
 size_to_fit_into = 128.0
 is_vertical = true
@@ -214,3 +277,5 @@ int_border_left = 128.0
 int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
+
+[connection signal="pressed" from="SubViewportContainer/SubViewport/solitaire/button_restart" to="." method="_on_button_restart_pressed"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nahqb4q5red"]
 
 [ext_resource type="Script" uid="uid://bnw0vqd4jjucx" path="res://scripts/solitaire_card.gd" id="1_xomph"]
-[ext_resource type="Texture2D" uid="uid://dfrcwcw15u3vc" path="res://art/individuals/card back/card_back.png" id="2_cx2b4"]
+[ext_resource type="Texture2D" uid="uid://dq6nqty11duhw" path="res://art/individuals/card_back.png" id="2_xomph"]
 [ext_resource type="Texture2D" uid="uid://bprr7oblbs87a" path="res://art/individuals/club/1_club.png" id="3_nhonm"]
 [ext_resource type="Texture2D" uid="uid://b6lk30f4mkwg8" path="res://art/individuals/club/2_club.png" id="4_s5x1x"]
 [ext_resource type="Texture2D" uid="uid://dy0l0ds2hkd1q" path="res://art/individuals/club/3_club.png" id="5_67wjl"]
@@ -242,12 +242,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "frontside_node", "visual_parts") groups=["card", "interactable"]]
+[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "frontside_node", "visual_parts") groups=["card", "interactable"]]
 script = ExtResource("1_xomph")
 artwork = NodePath("visible/artwork")
-color_spr = NodePath("")
 frontside_node = NodePath("visible/artwork/card_clipper/card_suit_number")
 card_backside_color = Color(1, 1, 1, 1)
+is_frontside_visible = true
 int_border_left = 64.0
 int_border_right = 64.0
 int_border_up = 96.0
@@ -264,7 +264,7 @@ idle_color = Color(0, 0, 0, 0)
 unique_name_in_owner = true
 clip_children = 2
 scale = Vector2(1.25, 1.25)
-texture = ExtResource("2_cx2b4")
+texture = ExtResource("2_xomph")
 
 [node name="ColorRect" type="TextureRect" parent="visible/artwork/card_clipper" unique_id=1118283969]
 visible = false
