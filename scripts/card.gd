@@ -8,6 +8,7 @@ var my_card_container : CardContainer = null
 @onready var card_clipper = %card_clipper
 
 
+@export var audio_player : AudioStreamPlayer
 @export var artwork : Node2D
 @export var default_deck_position = Vector2(1920,1080)
 @export var color_spr : Sprite2D
@@ -69,6 +70,8 @@ func flip_card():
 		await create_tween().tween_property(artwork,"scale:x",0.1,0.1).finished
 		set_card_color(card_frontside_color if next_front_visible else card_backside_color)
 		frontside_node.visible = next_front_visible
+		if my_card_container:
+			my_card_container._refresh_card_input_targets()
 		create_tween().tween_property(artwork,"scale:x",1.0 ,0.1)
 		is_flipping = false
 		return
@@ -102,6 +105,13 @@ func unselect_this_card():
 	#selected = false
 
 	
+func play_audio() -> void:
+	if audio_player == null:
+		return
+	audio_player.pitch_scale = randf_range(1.0, 1.3)
+	audio_player.play()
+
+
 func _on_interactable_clicked(x):
 	if !is_visible_in_tree():
 		return
@@ -113,6 +123,12 @@ func _on_interactable_clicked(x):
 			return
 		if self is SolitaireCard:
 			_begin_solitaire_run_drag()
+			var role := ""
+			if my_card_container:
+				role = String(my_card_container.get_meta("solitaire_role", ""))
+			if role == "tableau" and dragged_run.is_empty():
+				return
+		play_audio()
 		var timer = get_tree().create_timer(0.1)
 		timer.connect("timeout", selection_window_ended)
 	
@@ -197,6 +213,7 @@ func _move_dragged_run_to_container(target_container: CardContainer) -> void:
 		run_card.reset_borders()
 		if run_card.my_card_container != target_container:
 			run_card.reparent(target_container.card_layer)
+			run_card.play_audio()
 	target_container.reorder_child()
 	if dragged_run_source and dragged_run_source != target_container:
 		dragged_run_source.reorder_child()
@@ -381,9 +398,12 @@ func _process(delta):
 		return
 	
 	if !(held or has_hover):
-		time = fmod( (time + delta) , time_limit ) 
-		artwork_detail_y2 = sin( abs((time_limit / 2.0) - time)  ) * 16.0
-		artwork_detail_rot1 = lerpf(artwork_detail_rot1,0,0.2)
+		if is_frontside_visible:
+			time = fmod((time + delta), time_limit)
+			artwork_detail_y2 = sin(abs((time_limit / 2.0) - time)) * 16.0
+		else:
+			artwork_detail_y2 = lerpf(artwork_detail_y2, 0.0, 0.25)
+		artwork_detail_rot1 = lerpf(artwork_detail_rot1, 0.0, 0.2)
 	elif has_hover:
 		time = fmod( (time + delta) , 1.0 ) 
 		artwork_detail_rot1 = sin( abs(0.5 - time)) * 32.0 

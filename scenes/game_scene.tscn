@@ -3,14 +3,54 @@
 [ext_resource type="PackedScene" uid="uid://cum5p14jjv0qb" path="res://scenes/card_container.tscn" id="1_w5aja"]
 [ext_resource type="Script" uid="uid://bk588xr51byms" path="res://scripts/game_scene.gd" id="2_l2hrh"]
 [ext_resource type="FontFile" uid="uid://c55bfwsno1wkv" path="res://art/BoldPixels1.4.ttf" id="2_ycayy"]
+[ext_resource type="Texture2D" uid="uid://cj6ni7hx8xnqw" path="res://art/restart.png" id="3_kk2rg"]
+[ext_resource type="Texture2D" uid="uid://ct5sdieauj6el" path="res://art/music.png" id="4_b5spy"]
 [ext_resource type="Texture2D" uid="uid://cgkx6mu28y0mo" path="res://art/bg2.png" id="4_bw6k5"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_onqr8"]
-viewport_path = NodePath("SubViewportContainer/SubViewport")
+[ext_resource type="AudioStream" uid="uid://didea0yj8qgch" path="res://Elevator Music [jj0ChLVTpaA].mp3" id="5_y3j0m"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ycayy"]
 font = ExtResource("2_ycayy")
 font_size = 102
+shadow_size = 19
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(12, 12)
+
+[sub_resource type="Animation" id="Animation_bw6k5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_y3j0m"]
+resource_name = "new_animation"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.03490658503988659, -0.03490658503988659, 0.03490658503988659]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rurhu"]
+_data = {
+&"RESET": SubResource("Animation_bw6k5"),
+&"new_animation": SubResource("Animation_y3j0m")
+}
 
 [node name="game_scene" type="Control" unique_id=1522344056]
 layout_mode = 3
@@ -22,23 +62,289 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_l2hrh")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1051405355]
-self_modulate = Color(0, 0, 0, 1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 12.0
-offset_right = 8.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("ViewportTexture_onqr8")
+[node name="solitaire" type="Node2D" parent="." unique_id=2038144388]
+
+[node name="visual_parts_parent" type="Node2D" parent="solitaire" unique_id=2018099370]
+unique_name_in_owner = true
+
+[node name="button_restart" type="Button" parent="solitaire" unique_id=428626029]
+unique_name_in_owner = true
+offset_left = 650.0
+offset_top = 238.0
+offset_right = 787.0
+offset_bottom = 374.0
+scale = Vector2(0.78581786, 0.78581786)
+theme_override_fonts/font = ExtResource("2_ycayy")
+theme_override_font_sizes/font_size = 42
+icon = ExtResource("3_kk2rg")
+icon_alignment = 1
+expand_icon = true
+
+[node name="button_mute" type="Button" parent="solitaire" unique_id=875248708]
+unique_name_in_owner = true
+offset_left = 650.0
+offset_top = 366.0
+offset_right = 787.0
+offset_bottom = 502.0
+scale = Vector2(0.78581786, 0.78581786)
+theme_override_fonts/font = ExtResource("2_ycayy")
+theme_override_font_sizes/font_size = 23
+icon = ExtResource("4_b5spy")
+icon_alignment = 1
+expand_icon = true
+
+[node name="button_restart2" type="Button" parent="solitaire" unique_id=1842843084]
+unique_name_in_owner = true
+offset_left = 2799.0
+offset_top = 938.0
+offset_right = 3009.0
+offset_bottom = 1002.0
+theme_override_fonts/font = ExtResource("2_ycayy")
+theme_override_font_sizes/font_size = 42
+text = "Play again?"
+
+[node name="label_title" type="Label" parent="solitaire" unique_id=1416306509]
+unique_name_in_owner = true
+offset_left = 64.0
+offset_top = 33.0
+offset_right = 1014.0
+offset_bottom = 124.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "CLASSIC SOLITAIRE"
+label_settings = SubResource("LabelSettings_ycayy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="solitaire/label_title" unique_id=2081605235]
+libraries/ = SubResource("AnimationLibrary_rurhu")
+autoplay = &"new_animation"
+
+[node name="label_title2" type="Label" parent="solitaire" unique_id=1909418665]
+unique_name_in_owner = true
+offset_left = 74.0
+offset_top = 104.0
+offset_right = 1024.0
+offset_bottom = 195.0
+scale = Vector2(0.25421813, 0.25421813)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "by jazzjackrabbit_1"
+label_settings = SubResource("LabelSettings_ycayy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="solitaire/label_title2" unique_id=1616879840]
+libraries/ = SubResource("AnimationLibrary_rurhu")
+autoplay = &"new_animation"
+
+[node name="label_win" type="Label" parent="solitaire" unique_id=550334254]
+unique_name_in_owner = true
+offset_left = 2422.0
+offset_top = 515.0
+offset_right = 3372.0
+offset_bottom = 606.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "YOU WIN!"
+label_settings = SubResource("LabelSettings_ycayy")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="solitaire/label_win" unique_id=1606567778]
+libraries/ = SubResource("AnimationLibrary_rurhu")
+autoplay = &"new_animation"
+
+[node name="deck" parent="solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(192, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Deck"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="pile" parent="solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(448, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Pile"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="hearts" parent="solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(960, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Hearts"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="spades" parent="solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1216, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="diamonds" parent="solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1472, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="clubs" parent="solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(1728, 356)
+allow_only_top_card_to_add_or_remove = true
+allow_reordering = false
+size_to_fit_into = 128.0
+is_vertical = true
+is_stack = true
+cards_per_row = 52
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 128.0
+int_border_right = 128.0
+
+[node name="container1" parent="solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(192, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Hearts"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container2" parent="solitaire" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(448, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container3" parent="solitaire" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(704, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container4" parent="solitaire" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(960, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container5" parent="solitaire" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(1216, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Spades"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container6" parent="solitaire" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(1472, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Diamonds"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
+
+[node name="container7" parent="solitaire" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+unique_name_in_owner = true
+position = Vector2(1728, 804)
+allow_reordering = false
+align_from_center = false
+size_to_fit_into = 128.0
+is_vertical = true
+cards_per_row = 52
+show_label = false
+visual_parts_parent = NodePath("../visual_parts_parent")
+container_name = "Clubs"
+int_border_left = 128.0
+int_border_right = 128.0
+int_border_up = 256.0
+int_border_down = 256.0
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1643930726]
 repeat_size = Vector2(1920, 1080)
-autoscroll = Vector2(30, 8)
+autoscroll = Vector2(30, 0)
 
 [node name="TextureRect2" type="Sprite2D" parent="Parallax2D" unique_id=1485820449]
 self_modulate = Color(0.24477637, 0.2447764, 0.24477637, 1)
@@ -49,233 +355,17 @@ texture = ExtResource("4_bw6k5")
 region_enabled = true
 region_rect = Rect2(0, 0, 1920, 1080)
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1108700276]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-stretch = true
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2043888218]
+anchor_mode = 0
 
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=627061297]
-transparent_bg = true
-handle_input_locally = false
-physics_object_picking = true
-size = Vector2i(1920, 1080)
-render_target_update_mode = 4
-
-[node name="visual_parts_parent" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2018099370]
+[node name="background_music" type="AudioStreamPlayer" parent="." unique_id=522852406]
 unique_name_in_owner = true
+stream = ExtResource("5_y3j0m")
+volume_db = -10.0
+pitch_scale = 0.8
+autoplay = true
+parameters/looping = true
 
-[node name="solitaire" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2038144388]
-
-[node name="button_restart" type="Button" parent="SubViewportContainer/SubViewport/solitaire" unique_id=428626029]
-unique_name_in_owner = true
-offset_left = 640.0
-offset_top = 192.0
-offset_right = 777.0
-offset_bottom = 256.0
-theme_override_fonts/font = ExtResource("2_ycayy")
-theme_override_font_sizes/font_size = 42
-text = "restart"
-
-[node name="label_title" type="Label" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1416306509]
-offset_left = 64.0
-offset_top = 33.0
-offset_right = 1014.0
-offset_bottom = 124.0
-text = "CLASSIC SOLITAIRE"
-label_settings = SubResource("LabelSettings_ycayy")
-
-[node name="deck" parent="SubViewportContainer/SubViewport/solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(192, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Deck"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="pile" parent="SubViewportContainer/SubViewport/solitaire" unique_id=993314925 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(448, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Pile"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="hearts" parent="SubViewportContainer/SubViewport/solitaire" unique_id=747246320 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(960, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Hearts"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="spades" parent="SubViewportContainer/SubViewport/solitaire" unique_id=316958811 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1216, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Spades"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="diamonds" parent="SubViewportContainer/SubViewport/solitaire" unique_id=443361841 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1472, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Diamonds"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="clubs" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1250316905 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-position = Vector2(1728, 320)
-allow_only_top_card_to_add_or_remove = true
-allow_reordering = false
-size_to_fit_into = 128.0
-is_vertical = true
-is_stack = true
-cards_per_row = 52
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Clubs"
-int_border_left = 128.0
-int_border_right = 128.0
-
-[node name="container1" parent="SubViewportContainer/SubViewport/solitaire" unique_id=458540204 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(192, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Hearts"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container2" parent="SubViewportContainer/SubViewport/solitaire" unique_id=499519666 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(448, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Spades"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container3" parent="SubViewportContainer/SubViewport/solitaire" unique_id=867869192 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(704, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Diamonds"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container4" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1644064554 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(960, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Clubs"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container5" parent="SubViewportContainer/SubViewport/solitaire" unique_id=1754977338 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(1216, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Spades"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container6" parent="SubViewportContainer/SubViewport/solitaire" unique_id=402711755 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(1472, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Diamonds"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[node name="container7" parent="SubViewportContainer/SubViewport/solitaire" unique_id=727611772 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
-unique_name_in_owner = true
-position = Vector2(1728, 768)
-allow_reordering = false
-align_from_center = false
-size_to_fit_into = 128.0
-is_vertical = true
-cards_per_row = 52
-show_label = false
-visual_parts_parent = NodePath("../../visual_parts_parent")
-container_name = "Clubs"
-int_border_left = 128.0
-int_border_right = 128.0
-int_border_up = 256.0
-int_border_down = 256.0
-
-[connection signal="pressed" from="SubViewportContainer/SubViewport/solitaire/button_restart" to="." method="_on_button_restart_pressed"]
+[connection signal="pressed" from="solitaire/button_restart" to="." method="_on_button_restart_pressed"]
+[connection signal="pressed" from="solitaire/button_mute" to="." method="_on_button_mute_pressed"]
+[connection signal="pressed" from="solitaire/button_restart2" to="." method="_on_button_restart_pressed"]

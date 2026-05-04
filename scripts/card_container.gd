@@ -113,7 +113,7 @@ func try_add_card(card: Card, target_index: int = -1) -> bool:
 	if !can_accept_card(card):
 		return false
 
-	var source_container = card.my_card_container
+	var source_container := card.my_card_container
 
 	# Check if the source container allows removing
 	if source_container and source_container != self:
@@ -133,6 +133,9 @@ func try_add_card(card: Card, target_index: int = -1) -> bool:
 
 	if source_container and source_container != self:
 		source_container.reorder_child()
+
+	if source_container != null and source_container != self:
+		card.play_audio()
 
 	return true
 
@@ -173,7 +176,9 @@ func _draw() -> void:
 func _on_child_order_changed():
 	reorder_child()
 	
-func _process(delta):
+func _process(delta: float) -> void:
+	if show_label:
+		queue_redraw()
 	super._process(delta)
 	
 	if Input.is_action_just_pressed("create_card"):
@@ -199,8 +204,33 @@ func get_cards() -> Array:
 	
 func get_card_count() -> int:
 	return get_cards().size()
-	
-	
+
+
+## Only pickable cards receive input (reduces Android input fan-out).
+func _refresh_card_input_targets() -> void:
+	if !is_inside_tree():
+		return
+	var cards := get_cards()
+	var role := String(get_meta("solitaire_role", ""))
+	for i in cards.size():
+		var child: Card = cards[i]
+		if child is SolitaireCard:
+			var sol_card := child as SolitaireCard
+			var enabled := false
+			match role:
+				"stock":
+					enabled = false
+				"waste", "foundation":
+					enabled = (i == cards.size() - 1)
+				"tableau":
+					enabled = sol_card.is_frontside_visible
+				_:
+					enabled = true
+			sol_card.set_process_input(enabled)
+		else:
+			child.set_process_input(true)
+
+
 func reorder_child():
 	var child_count = get_card_count()
 	var max_fan_angle = 60.0
@@ -215,8 +245,9 @@ func reorder_child():
 	#printerr("child order changed")
 	
 	if cards.is_empty():
+		_refresh_card_input_targets()
 		return
-	
+
 	for i in child_count:
 		var _child : Card = cards[i]
 		var normal_size_y = 96.0
@@ -323,6 +354,5 @@ func reorder_child():
 				
 			if last_in_row:
 				_child.default_position.x += ((size_x + normal_size_x) / 2) - normal_size_x
-				
 
-				
+	_refresh_card_input_targets()
