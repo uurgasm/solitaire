@@ -61,12 +61,14 @@ func hovered(_state : bool = false):
 	if _state != has_hover:
 		emit_signal('interactable_hovered',_state)
 		
-func _process(delta):
-	queue_redraw()
-		
-		
-func check_debug_view():
+func _process(_delta: float) -> void:
+	if draw_debug_border:
+		queue_redraw()
+
+
+func check_debug_view() -> void:
 	draw_debug_border = Global.debug_view
+	queue_redraw()
 		
 func get_region_rect() -> Rect2:
 	var _regionl = global_position.x - int_border_left

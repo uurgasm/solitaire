@@ -55,6 +55,7 @@
 [ext_resource type="Texture2D" uid="uid://dxc8j1iperj5" path="res://art/individuals/spade/11_spade.png" id="52_etv8t"]
 [ext_resource type="Texture2D" uid="uid://7i6w637sh7gv" path="res://art/individuals/spade/12_spade.png" id="53_o4b85"]
 [ext_resource type="Texture2D" uid="uid://c685hu78oau7h" path="res://art/individuals/spade/13_spade.png" id="54_7ge65"]
+[ext_resource type="AudioStream" uid="uid://uegg8y3fxwvo" path="res://536784__egomassive__deal.ogg" id="56_j7avg"]
 
 [sub_resource type="Gradient" id="Gradient_kg30u"]
 colors = PackedColorArray(0, 0, 0, 0.54901963, 1, 1, 1, 0)
@@ -242,10 +243,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "frontside_node", "visual_parts") groups=["card", "interactable"]]
+[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "frontside_node", "visual_parts") groups=["card", "interactable"]]
 script = ExtResource("1_d81rb")
 artwork = NodePath("visible/artwork")
-color_spr = NodePath("")
 frontside_node = NodePath("visible/artwork/card_clipper/card_suit_number")
 card_backside_color = Color(1, 1, 1, 1)
 int_border_left = 64.0
@@ -283,5 +283,10 @@ animation = &"spades"
 visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("3_ktuci")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=646663251]
+unique_name_in_owner = true
+stream = ExtResource("56_j7avg")
+pitch_scale = 1.5
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

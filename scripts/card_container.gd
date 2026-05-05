@@ -44,6 +44,37 @@ func can_accept_card(card: Card) -> bool:
 		return false
 	if !allow_adding_cards:
 		return false
+	if card.my_card_container == self:
+		return true
+	if !(card is SolitaireCard):
+		return false
+	var solitaire_card := card as SolitaireCard
+	var role := String(get_meta("solitaire_role", ""))
+	if !solitaire_card.is_frontside_visible and role != "waste":
+		return false
+	if role == "stock":
+		return false
+	if role == "waste":
+		return card.my_card_container == null or String(card.my_card_container.get_meta("solitaire_role", "")) == "stock"
+	if role == "foundation":
+		var required_suit := int(get_meta("foundation_suit", -1))
+		if required_suit >= 0 and solitaire_card.suit != required_suit:
+			return false
+		var cards := get_cards()
+		if cards.is_empty():
+			return solitaire_card.get_rank() == 1
+		var top_card := cards.back() as SolitaireCard
+		if top_card == null:
+			return false
+		return top_card.suit == solitaire_card.suit and solitaire_card.get_rank() == top_card.get_rank() + 1
+	if role == "tableau":
+		var pile_cards := get_cards()
+		if pile_cards.is_empty():
+			return solitaire_card.get_rank() == 13
+		var tableau_top := pile_cards.back() as SolitaireCard
+		if tableau_top == null or !tableau_top.is_frontside_visible:
+			return false
+		return tableau_top.get_rank() == solitaire_card.get_rank() + 1 and tableau_top.is_red() != solitaire_card.is_red()
 	if allow_only_top_card_to_add_or_remove:
 		# When top-only, only allow adding on top (no restriction needed here,
 		# insert_card_by_position will place it at the end)
@@ -56,6 +87,18 @@ func can_accept_card(card: Card) -> bool:
 ## Can the given card be picked up / removed from this container?
 func can_remove_card(card: Card) -> bool:
 	if !allow_removing_cards:
+		return false
+	if !(card is SolitaireCard):
+		return false
+	var solitaire_card := card as SolitaireCard
+	var role := String(get_meta("solitaire_role", ""))
+	if role == "stock":
+		return false
+	if role == "waste" or role == "foundation":
+		var cards := get_cards()
+		if cards.is_empty() or cards.back() != card:
+			return false
+	if role == "tableau" and !solitaire_card.is_frontside_visible:
 		return false
 	if allow_only_top_card_to_add_or_remove:
 		var cards = get_cards()
@@ -70,7 +113,7 @@ func try_add_card(card: Card, target_index: int = -1) -> bool:
 	if !can_accept_card(card):
 		return false
 
-	var source_container = card.my_card_container
+	var source_container := card.my_card_container
 
 	# Check if the source container allows removing
 	if source_container and source_container != self:
@@ -90,6 +133,9 @@ func try_add_card(card: Card, target_index: int = -1) -> bool:
 
 	if source_container and source_container != self:
 		source_container.reorder_child()
+
+	if source_container != null and source_container != self:
+		card.play_audio()
 
 	return true
 
@@ -130,7 +176,9 @@ func _draw() -> void:
 func _on_child_order_changed():
 	reorder_child()
 	
-func _process(delta):
+func _process(delta: float) -> void:
+	if show_label:
+		queue_redraw()
 	super._process(delta)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -152,8 +200,33 @@ func get_cards() -> Array[Node]:
 	
 func get_card_count() -> int:
 	return get_cards().size()
-	
-	
+
+
+## Only pickable cards receive input (reduces Android input fan-out).
+func _refresh_card_input_targets() -> void:
+	if !is_inside_tree():
+		return
+	var cards := get_cards()
+	var role := String(get_meta("solitaire_role", ""))
+	for i in cards.size():
+		var child: Card = cards[i]
+		if child is SolitaireCard:
+			var sol_card := child as SolitaireCard
+			var enabled := false
+			match role:
+				"stock":
+					enabled = false
+				"waste", "foundation":
+					enabled = (i == cards.size() - 1)
+				"tableau":
+					enabled = sol_card.is_frontside_visible
+				_:
+					enabled = true
+			sol_card.set_process_input(enabled)
+		else:
+			child.set_process_input(true)
+
+
 func reorder_child():
 	var cards = get_cards()
 	var child_count = cards.size()
@@ -171,8 +244,9 @@ func reorder_child():
 	#printerr("child order changed")
 	
 	if cards.is_empty():
+		_refresh_card_input_targets()
 		return
-	
+
 	for i in child_count:
 		var _child : Card = cards[i]
 		var normal_size_y = 96.0
@@ -279,6 +353,5 @@ func reorder_child():
 				
 			if last_in_row:
 				_child.default_position.x += ((size_x + normal_size_x) / 2) - normal_size_x
-				
 
-				
+	_refresh_card_input_targets()

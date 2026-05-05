@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nahqb4q5red"]
 
 [ext_resource type="Script" uid="uid://bnw0vqd4jjucx" path="res://scripts/solitaire_card.gd" id="1_xomph"]
-[ext_resource type="Texture2D" uid="uid://dfrcwcw15u3vc" path="res://art/individuals/card back/card_back.png" id="2_cx2b4"]
+[ext_resource type="Texture2D" uid="uid://dq6nqty11duhw" path="res://art/individuals/card_back.png" id="2_xomph"]
 [ext_resource type="Texture2D" uid="uid://bprr7oblbs87a" path="res://art/individuals/club/1_club.png" id="3_nhonm"]
 [ext_resource type="Texture2D" uid="uid://b6lk30f4mkwg8" path="res://art/individuals/club/2_club.png" id="4_s5x1x"]
 [ext_resource type="Texture2D" uid="uid://dy0l0ds2hkd1q" path="res://art/individuals/club/3_club.png" id="5_67wjl"]
@@ -55,6 +55,8 @@
 [ext_resource type="Texture2D" uid="uid://7i6w637sh7gv" path="res://art/individuals/spade/12_spade.png" id="53_slbbv"]
 [ext_resource type="Texture2D" uid="uid://c685hu78oau7h" path="res://art/individuals/spade/13_spade.png" id="54_xre0r"]
 [ext_resource type="Texture2D" uid="uid://jbtp732qgvp" path="res://art/card_outline.png" id="55_cvebs"]
+[ext_resource type="Texture2D" uid="uid://dfrcwcw15u3vc" path="res://art/individuals/card back/card_back.png" id="56_cx2b4"]
+[ext_resource type="AudioStream" uid="uid://uegg8y3fxwvo" path="res://536784__egomassive__deal.ogg" id="57_nhonm"]
 
 [sub_resource type="Gradient" id="Gradient_kg30u"]
 colors = PackedColorArray(0, 0, 0, 0.54901963, 1, 1, 1, 0)
@@ -242,12 +244,13 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("artwork", "color_spr", "frontside_node", "visual_parts") groups=["card", "interactable"]]
+[node name="card" type="Node2D" unique_id=1465562226 node_paths=PackedStringArray("audio_player", "artwork", "frontside_node", "visual_parts") groups=["card", "interactable"]]
 script = ExtResource("1_xomph")
+audio_player = NodePath("AudioStreamPlayer")
 artwork = NodePath("visible/artwork")
-color_spr = NodePath("")
 frontside_node = NodePath("visible/artwork/card_clipper/card_suit_number")
 card_backside_color = Color(1, 1, 1, 1)
+is_frontside_visible = true
 int_border_left = 64.0
 int_border_right = 64.0
 int_border_up = 96.0
@@ -264,7 +267,7 @@ idle_color = Color(0, 0, 0, 0)
 unique_name_in_owner = true
 clip_children = 2
 scale = Vector2(1.25, 1.25)
-texture = ExtResource("2_cx2b4")
+texture = ExtResource("2_xomph")
 
 [node name="ColorRect" type="TextureRect" parent="visible/artwork/card_clipper" unique_id=1118283969]
 visible = false
@@ -283,5 +286,18 @@ animation = &"clubs"
 visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("55_cvebs")
+
+[node name="Sprite2D" type="Sprite2D" parent="visible/artwork" unique_id=1099890164]
+self_modulate = Color(0, 0, 0, 0.79607844)
+z_index = -1
+position = Vector2(8.999999, 10.999999)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("56_cx2b4")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1617724166]
+unique_name_in_owner = true
+stream = ExtResource("57_nhonm")
+volume_db = -10.0
+pitch_scale = 1.5
 
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

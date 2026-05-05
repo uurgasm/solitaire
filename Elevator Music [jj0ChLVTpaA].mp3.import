@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://didea0yj8qgch"
+path="res://.godot/imported/Elevator Music [jj0ChLVTpaA].mp3-2a296fe46685ad4acb43d41b5f1855af.mp3str"
+
+[deps]
+
+source_file="res://Elevator Music [jj0ChLVTpaA].mp3"
+dest_files=["res://.godot/imported/Elevator Music [jj0ChLVTpaA].mp3-2a296fe46685ad4acb43d41b5f1855af.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
