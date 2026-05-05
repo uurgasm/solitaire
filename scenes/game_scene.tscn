@@ -148,9 +148,8 @@ label_settings = SubResource("LabelSettings_ycayy")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="solitaire/label_win" unique_id=1606567778]
-libraries/ = SubResource("AnimationLibrary_rurhu")
-autoplay = &"new_animation"
+[node name="solitaire" type="Node2D" parent="SubViewportContainer/SubViewport" unique_id=2038144388]
+visible = false
 
 [node name="deck" parent="solitaire" unique_id=2036513247 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
 position = Vector2(192, 356)
@@ -342,30 +341,7 @@ int_border_right = 128.0
 int_border_up = 256.0
 int_border_down = 256.0
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1643930726]
-repeat_size = Vector2(1920, 1080)
-autoscroll = Vector2(30, 0)
-
-[node name="TextureRect2" type="Sprite2D" parent="Parallax2D" unique_id=1485820449]
-self_modulate = Color(0.24477637, 0.2447764, 0.24477637, 1)
-z_index = -1
-texture_repeat = 2
-position = Vector2(960, 540)
-texture = ExtResource("4_bw6k5")
-region_enabled = true
-region_rect = Rect2(0, 0, 1920, 1080)
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2043888218]
-anchor_mode = 0
-
-[node name="background_music" type="AudioStreamPlayer" parent="." unique_id=522852406]
-unique_name_in_owner = true
-stream = ExtResource("5_y3j0m")
-volume_db = -10.0
-pitch_scale = 0.8
-autoplay = true
-parameters/looping = true
-
-[connection signal="pressed" from="solitaire/button_restart" to="." method="_on_button_restart_pressed"]
-[connection signal="pressed" from="solitaire/button_mute" to="." method="_on_button_mute_pressed"]
-[connection signal="pressed" from="solitaire/button_restart2" to="." method="_on_button_restart_pressed"]
+[node name="card_container" parent="SubViewportContainer/SubViewport" unique_id=1170596980 node_paths=PackedStringArray("visual_parts_parent") instance=ExtResource("1_w5aja")]
+position = Vector2(960, 505)
+align_from_center = false
+visual_parts_parent = NodePath("../visual_parts_parent")

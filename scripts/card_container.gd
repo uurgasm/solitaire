@@ -180,27 +180,23 @@ func _process(delta: float) -> void:
 	if show_label:
 		queue_redraw()
 	super._process(delta)
-	
-	if Input.is_action_just_pressed("create_card"):
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("create_card"):
 		if is_visible_in_tree():
 			draw_card(1)
 		
-	if Input.is_action_just_pressed("remove_card"):
+	if event.is_action_pressed("remove_card"):
 		if is_visible_in_tree():
 			var _childs = get_cards()
-			if _childs.is_empty() == false:
+			if not _childs.is_empty():
 				var card_to_remove = _childs.back()
 				card_layer.remove_child(card_to_remove)
 				card_to_remove.remove_card()
 				reorder_child()
 	
-func get_cards() -> Array:
-	var _childs = card_layer.get_children()
-	var _cards : Array = []
-	for child in _childs:
-		if child.is_in_group("card"):
-			_cards.append(child)
-	return _cards
+func get_cards() -> Array[Node]:
+	return card_layer.get_children().filter(func(child): return child.is_in_group("card"))
 	
 func get_card_count() -> int:
 	return get_cards().size()
@@ -232,7 +228,8 @@ func _refresh_card_input_targets() -> void:
 
 
 func reorder_child():
-	var child_count = get_card_count()
+	var cards = get_cards()
+	var child_count = cards.size()
 	var max_fan_angle = 60.0
 	
 	var angle_per_card = max_fan_angle / (float(max(1,child_count)))
@@ -241,7 +238,9 @@ func reorder_child():
 	
 	var reg_rect = get_region_rect()
 	var reg_size = reg_rect.size
-	var cards = get_cards()
+	
+	var fit_per_child = size_to_fit_into / max(1.0, float(child_count))
+	var fit_per_row = size_to_fit_into / max(1.0, float(cards_per_row))
 	#printerr("child order changed")
 	
 	if cards.is_empty():
@@ -266,7 +265,7 @@ func reorder_child():
 			if is_stack:
 				_child.int_border_up = 0
 				_child.int_border_down = 0
-				normal_size_y = (size_to_fit_into / child_count) * 2.0
+				normal_size_y = fit_per_child * 2.0
 				
 				if last_in_row:
 					_child.int_border_up = max(96.0,_child.int_border_up)
@@ -274,9 +273,9 @@ func reorder_child():
 				
 				
 			else:
-				_child.int_border_up = size_to_fit_into / child_count
-				_child.int_border_down = size_to_fit_into / child_count
-				normal_size_y = (size_to_fit_into / child_count) * 2.0
+				_child.int_border_up = fit_per_child
+				_child.int_border_down = fit_per_child
+				normal_size_y = fit_per_child * 2.0
 				
 				if last_in_row:
 					_child.int_border_up = max(96.0,_child.int_border_up)
@@ -286,13 +285,13 @@ func reorder_child():
 				
 		else:
 			if row_count == 1:
-				_child.int_border_right = size_to_fit_into / child_count
-				_child.int_border_left = size_to_fit_into / child_count
-				normal_size_x = (size_to_fit_into / child_count) * 2.0
+				_child.int_border_right = fit_per_child
+				_child.int_border_left = fit_per_child
+				normal_size_x = fit_per_child * 2.0
 			else:
-				_child.int_border_right = size_to_fit_into / cards_per_row
-				_child.int_border_left = size_to_fit_into / cards_per_row
-				normal_size_x = (size_to_fit_into / cards_per_row) * 2.0
+				_child.int_border_right = fit_per_row
+				_child.int_border_left = fit_per_row
+				normal_size_x = fit_per_row * 2.0
 				
 		
 			if last_in_row:
